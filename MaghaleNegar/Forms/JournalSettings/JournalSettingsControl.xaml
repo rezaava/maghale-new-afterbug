@@ -221,6 +221,20 @@
                                         materialDesign:HintAssist.Hint="تاریخ پذیرش"
                                         Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
                                 </Grid>
+                                <Grid Margin="0,10,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox
+                                    x:Name="txtPublishDate"
+                                    Grid.Column="0"
+                                    Margin="0,0,10,0"
+                                    materialDesign:HintAssist.Background="{StaticResource LightBackgroundColor}"
+                                    materialDesign:HintAssist.FloatingScale="1"
+                                    materialDesign:HintAssist.Hint="تاریخ انتشار (اختیاری)"
+                                    Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+                                </Grid>
                             </StackPanel>
                         </StackPanel>
 

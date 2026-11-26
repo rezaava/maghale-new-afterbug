@@ -421,34 +421,23 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- ====== چک‌باکس تأیید وابستگی علمی ====== -->
-
-                    <CheckBox 
-                            x:Name="chkConfirmAffiliation"
-                            Margin="5,0,5,15"
-                            Content="وابستگی علمی وارد شده به برنامه مورد تأیید است"
-                            FontSize="13"
-                            FontWeight="SemiBold"
-                            Foreground="#333333"
-                            Checked="ChkConfirmAffiliation_Checked"
-                            Unchecked="ChkConfirmAffiliation_Unchecked" />
-
                     <!-- ========================================== -->
                     <!-- بخش ۵: دکمه افزودن به لیست -->
                     <!-- ========================================== -->
 
                     <Button
-                            x:Name="btnAddToList"
-                            Height="40"
-                            Margin="5,0,5,15"
-                            materialDesign:ButtonAssist.CornerRadius="5"
-                            Background="{StaticResource PrimaryBackgroundColor}"
-                            Content="➕ افزودن به لیست"
-                            FontWeight="Bold"
-                            Foreground="White"
-                            Cursor="Hand"
-                            IsEnabled="False"
-                            Click="btnAddToList_Click" />
+                        x:Name="btnAddToList"
+                        Height="56"
+                        Margin="5,0,5,15"
+                        materialDesign:ButtonAssist.CornerRadius="5"
+                        Background="{StaticResource PrimaryBackgroundColor}"
+                        Content="➕ افزودن به لیست&#10;وابستگی علمی وارد شده به برنامه مورد تأیید است"
+                        TextBlock.TextAlignment="Center"
+                        FontWeight="Bold"
+                    Foreground="White"
+        Cursor="Hand"
+        IsEnabled="False"
+        Click="btnAddToList_Click" />
 
                     <!-- ========================================== -->
                     <!-- بخش ۶: لیست اطلاعات -->

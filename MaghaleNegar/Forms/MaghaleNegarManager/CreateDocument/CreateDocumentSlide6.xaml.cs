@@ -401,6 +401,7 @@ namespace MaghaleNegar.Forms.MaghaleNegarManager.CreateDocument
                 DedicatedFunctions.addVariable(doc, VariableFieldIDs._variable_field_AcademicDegree_Fa.ToString(), _academicDegreeFa);
                 DedicatedFunctions.addVariable(doc, VariableFieldIDs._variable_field_Group_Fa.ToString(), _groupFa);
                 DedicatedFunctions.addVariable(doc, "CityFa", _cityFa);
+                DedicatedFunctions.addVariable(doc, "JournalName", _journalName);
                 // ====== متغیرهای نویسنده اول ======
                 if (infoList != null && infoList.Count > 0)
                 {

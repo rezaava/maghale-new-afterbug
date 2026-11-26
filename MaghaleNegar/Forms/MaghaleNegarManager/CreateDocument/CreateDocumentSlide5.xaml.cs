@@ -41,6 +41,9 @@ namespace MaghaleNegar.Forms.MaghaleNegarManager.CreateDocument
         private List<InfoListItem> infoList = new List<InfoListItem>();
         private bool isEditingListItem = false;
         private InfoListItem editingListItem = null;
+        private const string ConfirmText = "وابستگی علمی وارد شده به برنامه مورد تأیید است";
+        private const string AddButtonText = "➕ افزودن به لیست\n" + ConfirmText;
+        private const string EditButtonText = "✏️ ویرایش اطلاعات\n" + ConfirmText;
 
         public CreateDocumentSlide5()
         {
@@ -167,16 +170,6 @@ namespace MaghaleNegar.Forms.MaghaleNegarManager.CreateDocument
             txtUniversityFa.Visibility = Visibility.Visible;
             txtUniversityEn.Visibility = Visibility.Visible;
             gridUniversity.Visibility = Visibility.Visible;
-        }
-
-        private void ChkConfirmAffiliation_Checked(object sender, RoutedEventArgs e)
-        {
-            ValidateControls();
-        }
-
-        private void ChkConfirmAffiliation_Unchecked(object sender, RoutedEventArgs e)
-        {
-            ValidateControls();
         }
 
 
@@ -316,7 +309,6 @@ namespace MaghaleNegar.Forms.MaghaleNegarManager.CreateDocument
             txtCityFa.Text = "";
             txtCityEn.Text = "";
 
-            chkConfirmAffiliation.IsChecked = false;
             SetDefaultUniversityState();
             UpdatePreview();
         }
@@ -400,7 +392,6 @@ namespace MaghaleNegar.Forms.MaghaleNegarManager.CreateDocument
                 txtUniversityEn.Text = rec.UniversityEn;
                 txtCityFa.Text = rec.CityFa;
                 txtCityEn.Text = rec.CityEn;
-                chkConfirmAffiliation.IsChecked = false;
                 affiliationAutoFilled = true;
                 UpdatePreview();
             }
@@ -495,7 +486,7 @@ namespace MaghaleNegar.Forms.MaghaleNegarManager.CreateDocument
                     // بازگشت به حالت عادی
                     isEditingListItem = false;
                     editingListItem = null;
-                    btnAddToList.Content = "➕ افزودن به لیست";
+                    btnAddToList.Content = AddButtonText;
 
                     RefreshDataGrid();
                     ClearFields();
@@ -593,7 +584,6 @@ namespace MaghaleNegar.Forms.MaghaleNegarManager.CreateDocument
             txtCityEn.Text = "";
             affiliationAutoFilled = false;
 
-            chkConfirmAffiliation.IsChecked = false;
 
             // ====== اگر در حالت ویرایش نیستیم، کامبوباکس ریست شود ======
             if (!isEditingListItem)
@@ -841,12 +831,11 @@ namespace MaghaleNegar.Forms.MaghaleNegarManager.CreateDocument
             txtCityFa.Text = "";
             txtCityEn.Text = "";
 
-            chkConfirmAffiliation.IsChecked = false;
 
             // ====== ریست حالت ویرایش ======
             isEditingListItem = false;
             editingListItem = null;
-            btnAddToList.Content = "➕ افزودن به لیست";
+            btnAddToList.Content = AddButtonText;
 
             SetDefaultUniversityState();
             RefreshDataGrid();
@@ -910,10 +899,6 @@ namespace MaghaleNegar.Forms.MaghaleNegarManager.CreateDocument
             if (string.IsNullOrEmpty(txtCityEn.Text))
                 isValid = false;
 
-            // ====== بررسی چک‌باکس تأیید ======
-            if (isValid && chkConfirmAffiliation.IsChecked != true)
-                isValid = false;
-
             // ====== دکمه افزودن به لیست ======
             btnAddToList.IsEnabled = isValid;
 
@@ -925,7 +910,7 @@ namespace MaghaleNegar.Forms.MaghaleNegarManager.CreateDocument
             if (infoList.Count > 0)
                 UpdateStatus($"✅ {infoList.Count} نویسنده به لیست اضافه شد! آماده ایجاد مقاله.", "#2E7D32");
             else if (isValid)
-                UpdateStatus("✅ تمام اطلاعات تکمیل شد! تأیید کنید و روی 'افزودن به لیست' کلیک کنید.", "#2196F3");
+                UpdateStatus("✅ تمام اطلاعات تکمیل شد! با کلیک روی دکمه، وابستگی علمی تأیید و به لیست اضافه می‌شود.", "#2196F3");
             else
                 UpdateStatus("⚠️ لطفاً تمام فیلدها را تکمیل کنید.", "#FF9800");
         }
@@ -1054,11 +1039,8 @@ namespace MaghaleNegar.Forms.MaghaleNegarManager.CreateDocument
                 infoList.Remove(item);
                 RefreshDataGrid();
 
-                // ====== 4. غیرفعال کردن چک‌باکس ======
-                chkConfirmAffiliation.IsChecked = false;
-
                 // ====== 5. تغییر متن دکمه ======
-                btnAddToList.Content = "✏️ ویرایش اطلاعات";
+                btnAddToList.Content = EditButtonText;
 
                 // ====== 6. فوکوس ======
                 cmbNameList.Focus();
